@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Page</title>
+</head>
+<body>
+    <h1>Test Page - .NET Application is Working!</h1>
+    <p>If you can see this page, the basic .NET setup is working.</p>
+    <p>Now let's test the API:</p>
+    <button onclick="testAPI()">Test API</button>
+    <div id="result"></div>
+
+    <script>
+        function testAPI() {
+            fetch('/api/test')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('result').innerHTML = 
+                        '<h3>API Response:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                })
+                .catch(error => {
+                    document.getElementById('result').innerHTML = 
+                        '<h3>API Error:</h3><pre>' + error.message + '</pre>';
+                });
+        }
+    </script>
+</body>
+</html> 

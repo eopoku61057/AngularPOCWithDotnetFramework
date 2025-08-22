@@ -1,0 +1,47 @@
+{
+  "name": "angular-poc",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "start:dev": "ng serve --port 4200",
+    "start:dotnet:vs": "echo 'Open Visual Studio and press F5 to run the .NET application'",
+    "build": "ng build",
+    "build:prod": "ng build --configuration production",
+    "build:dotnet": "ng build --configuration production --output-path ../dist/angular-poc --base-href ./",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "dev": "ng serve --port 4200",
+    "fullstack": "npm run build:dotnet && npm run start:dev",
+    "fullstack:check": "npm run build:dotnet && npm run start:dev && echo '✅ Angular built and dev server started. Now open Visual Studio and press F5 to start .NET application.'",
+    "status": "echo '🔍 Checking application status...' && netstat -ano | findstr :4200 && echo '🌐 Angular Dev Server: http://localhost:4200' && echo '🔧 .NET Application: Open Visual Studio and press F5' && echo '📱 .NET will run at: https://localhost:44351'"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^18.0.0",
+    "@angular/common": "^18.0.0",
+    "@angular/compiler": "^18.0.0",
+    "@angular/core": "^18.0.0",
+    "@angular/forms": "^18.0.0",
+    "@angular/platform-browser": "^18.0.0",
+    "@angular/platform-browser-dynamic": "^18.0.0",
+    "@angular/router": "^18.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.14.3"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^18.0.0",
+    "@angular/cli": "^18.0.0",
+    "@angular/compiler-cli": "^18.0.0",
+    "@types/jasmine": "~5.1.0",
+    "concurrently": "^8.2.2",
+    "jasmine-core": "~5.1.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.4.2"
+  }
+}
